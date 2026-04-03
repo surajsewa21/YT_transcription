@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YT Transcript — YouTube Transcript Extractor</title>
+    <meta name="description" content="Extract, view, copy, and download YouTube video transcripts locally." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <!-- ─── Header ─────────────────────────────────────────────── -->
+    <header id="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="23 7 16 12 23 17 23 7" />
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg>
+                <h1>YT Transcript</h1>
+            </div>
+            <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- ─── Main ───────────────────────────────────────────────── -->
+    <main id="app-main">
+        <p class="subtitle">Paste a YouTube link, pick a language, and grab the transcript.</p>
+
+        <!-- Controls card -->
+        <section class="card" id="controls-card">
+            <!-- URL input -->
+            <div class="field">
+                <label for="url-input">YouTube URL or Video ID</label>
+                <input
+                    id="url-input"
+                    type="text"
+                    placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+            </div>
+
+            <!-- Language + Format row -->
+            <div class="row">
+                <div class="field field-sm">
+                    <label for="lang-input">Language</label>
+                    <input id="lang-input" type="text" value="en" placeholder="en" />
+                </div>
+                <div class="field field-sm">
+                    <label for="format-select">Format</label>
+                    <select id="format-select">
+                        <option value="text" selected>Plain Text</option>
+                        <option value="srt">SRT Subtitles</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="actions">
+                <button id="btn-fetch" class="btn btn-primary" type="button">
+                    <span class="btn-label">Get Transcript</span>
+                    <span class="btn-loader" aria-hidden="true"></span>
+                </button>
+                <button id="btn-languages" class="btn btn-secondary" type="button">
+                    <span class="btn-label">Check Languages</span>
+                    <span class="btn-loader" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <!-- Language badges -->
+            <div id="lang-badges" class="lang-badges" hidden></div>
+        </section>
+
+        <!-- Status / error -->
+        <div id="status-bar" class="status-bar" hidden></div>
+
+        <!-- Result card -->
+        <section class="card" id="result-card" hidden>
+            <div class="result-header">
+                <span id="word-count" class="meta-pill">0 words</span>
+                <div class="result-actions">
+                    <button id="btn-copy" class="btn btn-small" type="button">Copy</button>
+                    <button id="btn-download" class="btn btn-small" type="button">Download</button>
+                </div>
+            </div>
+            <textarea id="transcript-output" readonly spellcheck="false" aria-label="Transcript output"></textarea>
+        </section>
+    </main>
+
+    <footer id="app-footer">
+        <p>YT Transcript &mdash; runs entirely on your machine.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
